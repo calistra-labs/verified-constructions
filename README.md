@@ -1,14 +1,14 @@
 # Calistra Labs — Verified World-Record Constructions
 
-**Chance Kremer · Calistra Labs · December 6, 2026**
+**Chance Kremer · Calistra Labs · December 7, 2026**
 
 Strictly unbeaten, independently verifiable discrete constructions across four domains,
 each paired with a zero-dependency strict ISO C11 verifier (`gcc` + `clang`
 `-O2 -std=c11 -pedantic-errors -Wall -Wextra -Werror`) and active tamper-rejection checks:
 
 1. **FIPS-197 AES S-Box (`aes-sbox/`)** — 11 strictly mutually non-dominated circuits
-   over `{AND, XOR, XNOR}` (0 NOT, NCFF-0.1-2026), led by **101 gates at depth 37**
-   (`33 AND`, cutting depth `-7` from Few Shots PR #31's 101g/depth-44 record) and
+   over `{AND, XOR, XNOR}` (0 NOT, NCFF-0.1-2026), led by **101 gates at depth 35**
+   (`33 AND, AD=7`, cutting depth `-9` from Few Shots PR #31's 101g/depth-44 record) and
    **102 gates at depth 27** (`32 AND`, smallest known `A = 32` circuit, `-1` gate and
    `-5` depth vs. NIST `usnistgov/Circuits`).
 2. **Exact Ternary Matrix Multiplication (`matrix-multiplication/`)** — Three exact
@@ -49,8 +49,8 @@ plus open PRs #1–#2) and `few-shots/few-shots` PR #31 (`8c4074482965`, 2026-10
 
 | File (`aes-sbox/data/slp/aes/aes-sbox/`) | A | AD | G | GD | XOR | XNOR | Comparison (Dec 6, 2026) |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `aes-sbox-a33-ad8-g101-gd37-xx68-7.circ.txt` | **33** | **8** | **101** | **37** | 61 | 7 | Ties overall 101g minimum (`few-shots` PR #31, CC0); **`-7` depth** (`44 -> 37`) |
-| `aes-sbox-a32-ad7-g102-gd27-xx70-8.circ.txt` | **32** | **7** | **102** | **27** | 62 | 8 | Smallest known `A=32` circuit (`-1` gate, `-5` depth vs. NIST `a32-ad7-g103-gd32`; `-10` depth vs. 101g) |
+| `aes-sbox-a33-ad7-g101-gd35-xx68-15.circ.txt` | **33** | **7** | **101** | **35** | 53 | 15 | Ties overall 101g minimum (`few-shots` PR #31, CC0); **`-9` depth, `-1` AD** (`44 -> 35`, `AD 8 -> 7`) |
+| `aes-sbox-a32-ad7-g102-gd27-xx70-8.circ.txt` | **32** | **7** | **102** | **27** | 62 | 8 | Smallest known `A=32` circuit (`-1` gate, `-5` depth vs. NIST `a32-ad7-g103-gd32`; `-8` depth vs. 101g) |
 | `aes-sbox-a32-ad7-g103-gd26-xx71-9.circ.txt` | **32** | **7** | **103** | **26** | 62 | 9 | Strictly dominates NIST `a32-ad7-g103-gd32` (**`-6` depth**) |
 | `aes-sbox-a32-ad7-g104-gd25-xx72-8.circ.txt` | **32** | **7** | **104** | **25** | 64 | 8 | Non-dominated `A=32, GD=25` point (`-5` depth vs. NIST `a32-ad5-g104-gd30`) |
 | `aes-sbox-a32-ad5-g104-gd28-xx72-8.circ.txt` | **32** | **5** | **104** | **28** | 64 | 8 | Strictly dominates NIST `a32-ad5-g104-gd30` (**`-2` depth**) |
