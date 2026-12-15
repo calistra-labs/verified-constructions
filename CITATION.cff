@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Verified Record Constructions for AES S-Box Circuits, Exact Ternary Matrix Multiplication, Binary-Field Multiplication, and Quantum Tensor-Network Contraction"
+title: "Verified Record Constructions for AES S-Box Circuits, Exact Ternary Matrix Multiplication, and Binary-Field Multiplication"
 message: "If you use these constructions or standalone C11 verifiers, please cite this repository."
 type: dataset
 authors:

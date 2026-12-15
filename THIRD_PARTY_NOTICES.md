@@ -23,13 +23,3 @@ public benchmark instances included for offline verification retain their origin
      2026-12-04): `<3,4,4>` rank 38 = 123 additions (Perminov), `<4,4,6>` rank 73 = 243
      additions (Stapleton / Perminov), and `<4,5,5>` rank 76 = 256 additions
      (mizar-107 / Perminov).
-
-3. **Quantum Tensor-Network Contraction Instances (`tensor-contraction/instances/`)**
-   - `nighthawk61-m36-cap48.json`: derived from BlueQubit `rcs-nighthawk`
-     (`https://github.com/BlueQubitDev/rcs-nighthawk`, `arXiv:2609.28657`, Apache-2.0).
-   - `lgt49-t2-cap33.json`: reconstructed from K. Xu et al., `arXiv:2604.07435v1`
-     (CC0 1.0 Universal).
-   - `z3-m32-cap56.json`: derived from USTC Zuchongzhi 3.0 83q 32c data release
-     (`arXiv:2412.11924`, *Phys. Rev. Lett.* 134, 090601).
-   - `syc-14-cap30.json`: Google Sycamore 53q 14c grid (`cirq_google.Sycamore`,
-     Cirq seed `20261128`).

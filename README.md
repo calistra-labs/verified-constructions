@@ -2,7 +2,7 @@
 
 **Chance Kremer · Calistra Labs · December 7, 2026**
 
-Strictly unbeaten, independently verifiable discrete constructions across four domains,
+Strictly unbeaten, independently verifiable discrete constructions across three domains,
 each paired with a zero-dependency strict ISO C11 verifier (`gcc` + `clang`
 `-O2 -std=c11 -pedantic-errors -Wall -Wextra -Werror`) and active tamper-rejection checks:
 
@@ -19,12 +19,7 @@ each paired with a zero-dependency strict ISO C11 verifier (`gcc` + `clang`
 3. **NIST Binary-Field `GF(2^m)` Bilinear Multiplication (`gf2m-multiplication/`)** —
    Explicit `GF(2)` bilinear decompositions for NIST B-163 (**871** vs. 906), B-233
    (**1,278** vs. 1,340/1,341), and B-283 (**1,579** vs. 1,667/1,668), beating both
-   live QArena `/b/andcount` records and Ballet–Bonnecaze–Tukumuli (2013) bounds.
-4. **Quantum Circuit Tensor-Network Contraction (`tensor-contraction/`)** — Exact
-   sliced contraction trees strictly beating live QArena `/b/tnc` records across
-   Zuchongzhi 3.0 83q 32c (**`8.48e27`** vs. `3.81e28`), IBM Nighthawk r2 61q 36c
-   (**`5.12e26`** vs. `7.86e26`), Quantinuum H2-2 49q `t=2` (**`8.79e8`** vs. `9.37e8`),
-   and Google Sycamore 53q 14c (**`5.995e13`** vs. `6.21e13`).
+   published AND-count records and Ballet–Bonnecaze–Tukumuli (2013) bounds.
 
 ---
 
@@ -84,25 +79,11 @@ zero divisions) audited against `dronperminov/FastMatrixMultiplication` (`b9778e
 Exhaustively verified across all `39,645,271` exact `GF(2)` tensor entries by
 `gf2m-multiplication/verify_gf2m.c`:
 
-| File | Field & Reduction Polynomial | Live QArena #1 / BBT 2013 | **Calistra Products `r`** | Improvement | Linear XORs |
+| File | Field & Reduction Polynomial | Published AND count / BBT 2013 | **Calistra Products `r`** | Improvement | Linear XORs |
 |---|---|---:|---:|---:|---:|
 | `mult-163.json` | `GF(2^163)`, `x^163 + x^7 + x^6 + x^3 + 1` | 906 / 906 | **871** | **-35** | 209,304 |
 | `mult-233.json` | `GF(2^233)`, `x^233 + x^74 + 1` | 1,341 / 1,340 | **1,278** | **-62** | 443,772 |
 | `mult-283.json` | `GF(2^283)`, `x^283 + x^12 + x^7 + x^5 + 1` | 1,667 / 1,668 | **1,579** | **-88** | 666,333 |
-
----
-
-## 4. Quantum Circuit Tensor-Network Contraction (`tensor-contraction/`)
-
-Verified in exact 512-bit integer arithmetic (zero floating-point rounding) by
-`tensor-contraction/verify_tnc.c` against live `qarena.ai/b/tnc` records (Dec 6, 2026):
-
-| File | Benchmark Circuit | Slices | Live QArena #1 | **Calistra Multiplications** | Peak Storage | Cap |
-|---|---|---:|---:|---:|---:|---:|
-| `z3-m32-cap56.json` | Zuchongzhi 3.0 83q 32c | 29 | `3.81e28` | **`8475905260587092789222703104`** (`8.48e27`) | `54043195528458128` | `2^56` |
-| `nighthawk61-m36-cap48.json` | IBM Nighthawk r2 61q 36c | 31 | `7.86e26` | **`511659313281485258356686848`** (`5.12e26`) | `211106233061128` | `2^48` |
-| `lgt49-t2-cap33.json` | Quantinuum H2-2 49q `t=2` | 0 | `9.37e8` | **`878579056`** (`8.79e8`) | `8390864` | `2^33` |
-| `syc-14-cap30.json` | Google Sycamore 53q 14c | 10 | `6.21e13` | **`59950090149888`** (`5.995e13`) | `805308468` | `2^30` |
 
 ---
 
